@@ -1,7 +1,14 @@
+import ProviderSidebar from "@/components/sharedComponents/ProviderSidebar"
+import { Outlet } from "react-router-dom"
 
 function ProviderLayout() {
   return (
-    <div>Layout</div>
+    <section className="flex w-full h-full">
+      <ProviderSidebar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+    </section>
   )
 }
 

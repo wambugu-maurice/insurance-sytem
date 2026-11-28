@@ -1,7 +1,14 @@
+import InsuranceSidebar from "@/components/sharedComponents/InsuranceSidebar"
+import { Outlet } from "react-router-dom"
 
 function InsuranceLayout() {
   return (
-    <div>InsuranceLayout</div>
+    <section className="flex w-full h-full">
+      <InsuranceSidebar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+    </section>
   )
 }
 
