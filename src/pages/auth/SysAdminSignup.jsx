@@ -70,7 +70,7 @@ export function SysAdminSignup() {
         return;
       }
 
-      await registerUser(email, password1, userName, organizationCode);
+      await registerUser({ email, password: password1, userName, organizationCode });
       toast.success("Account created")
       navigate("/login")
     } catch (err) {
@@ -81,11 +81,11 @@ export function SysAdminSignup() {
   }
   return (
     <section className=" w-full min-h-screen  flex justify-center items-center bg-[#1e1e1e] ">
-      <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
+    <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
       <CardHeader>
-        <CardTitle>SysAdmin Portal</CardTitle>
+        <CardTitle>Provider Portal</CardTitle>
         <CardDescription>
-          Enter your credentials to create a SysAdmin account
+          Enter your credentials to create a provider portal
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -107,12 +107,12 @@ export function SysAdminSignup() {
             </div>
             <div className="grid gap-2">
               <div className="flex items-center">
-                <Label htmlFor="username">UserName</Label>
+                <Label htmlFor="userName">UserName</Label>
               </div>
               <Input
-                id="username"
+                id="userName"
                 type="text"
-                name="username"
+                name="userName"
                 value={userData.userName}
                 onChange={handleFieldChange}
                 placeholder="St John clinic"
@@ -163,10 +163,10 @@ export function SysAdminSignup() {
               </div>
               <Input
                 id="orgCode"
-                name="orgCode"
+                name="organizationCode"
                 value={userData.organizationCode}
                 onChange={handleFieldChange}
-                type="password"
+                type="text"
               />
             </div>
           </div>

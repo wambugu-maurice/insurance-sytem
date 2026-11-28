@@ -29,7 +29,7 @@ export async function registerUser({
   // get entity code from the stored organization document
   const q = query(
     collection(db, "organizations"),
-    where("registrationCode", "==", organizationCode),
+    where("organizationCode", "==", organizationCode),
   );
   const snapshot = await getDocs(q);
 
@@ -38,7 +38,8 @@ export async function registerUser({
   }
 
   // fetch the first document and its data
-  const orgDoc = snapshot.docs[0].data();
+  const orgSnapshot = snapshot.docs[0];
+  const orgDoc = orgSnapshot.data();
 
   // check if entity is active
   if (orgDoc.status !== "active") {
@@ -47,7 +48,7 @@ export async function registerUser({
 
   // use the role used when res=gistering the entity..eg if registered as healthcare
   // role becomes provider
-  const role = roleMap[orgDoc.type];
+  const role = roleMap[orgDoc.organizationType];
   if (!role) {
     throw new Error("Invalid organization type");
   }
@@ -81,8 +82,9 @@ export async function registerUser({
       email,
       role,
       status: "pending",
-      organizationId: orgDoc.uid,
-      organizationType: orgDoc.type,
+      organizationId: orgSnapshot.id,
+      organizationType: orgDoc.organizationType,
+      organizationCode,
       createdAt: serverTimestamp(),
     });
 

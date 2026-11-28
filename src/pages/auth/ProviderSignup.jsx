@@ -69,7 +69,7 @@ export function ProviderSignup() {
         return;
       }
 
-      await registerUser(email, password1, userName, organizationCode);
+      await registerUser({ email, password: password1, userName, organizationCode });
       toast.success("Account created")
       navigate("/login")
     } catch (err) {
@@ -162,7 +162,7 @@ export function ProviderSignup() {
               </div>
               <Input
                 id="orgCode"
-                name="orgCode"
+                name="organizationCode"
                 value={userData.organizationCode}
                 onChange={handleFieldChange}
                 type="password"
