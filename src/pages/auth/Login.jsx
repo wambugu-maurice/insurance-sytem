@@ -7,12 +7,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import loginUser from "@/hooks/LoginUser"
-import { Label } from "radix-ui";
 import { useState } from "react"
 import toast from "react-hot-toast"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 function Login() {
   const[loading,setLoading]=useState(false)
@@ -72,16 +72,17 @@ function Login() {
     
   }
   return (
-    <Card className="w-full max-w-sm">
+    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#1e1e1e] ">
+      <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
       <CardHeader>
         <CardTitle>Login</CardTitle>
-        <CardDescription>
+        <CardDescription className="text-white">
           Enter your credentials to login
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form" onSubmit={handleLogin}>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-1">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -101,9 +102,9 @@ function Login() {
                 <Label htmlFor="username">UserName</Label>
               </div>
               <Input
-                id="username"
+                id="userName"
                 type="text"
-                name="username"
+                name="userName"
                 value={userData.userName}
                 onChange={handleFieldUpdate}
                 placeholder="St John clinic"
@@ -137,14 +138,22 @@ function Login() {
       <CardFooter className="flex-col gap-2">
         <Button
           variant="outline"
-          className="w-full"
+          className="w-full text-black"
           form="form"
           disabled={loading}
+        
         >
           {loading ? "logging in..." : "Login"}
         </Button>
+        <p>Don't have ? Signup here</p>
+        <div className="text-4 text-blue-700">
+          <Link to="/signup/admin" className="p-1 underline" replace>SysAdmin Portal</Link>
+          <Link to="/signup/provider" className="p-1 underline" replace>Provider Portal</Link>
+          <Link to="/signup/insurance"className="p-1 underline" replace>Insurance Provider</Link>
+        </div>
       </CardFooter>
     </Card>
+    </section>
 
   )
 }

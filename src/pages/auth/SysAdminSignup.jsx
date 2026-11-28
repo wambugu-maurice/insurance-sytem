@@ -80,7 +80,8 @@ export function SysAdminSignup() {
     }
   }
   return (
-    <Card className="w-full max-w-sm">
+    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#1e1e1e] ">
+      <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
       <CardHeader>
         <CardTitle>SysAdmin Portal</CardTitle>
         <CardDescription>
@@ -182,5 +183,7 @@ export function SysAdminSignup() {
         </Button>
       </CardFooter>
     </Card>
+    </section>
+    
   );
 }

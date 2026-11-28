@@ -79,7 +79,8 @@ export function ProviderSignup() {
     }
   }
   return (
-    <Card className="w-full max-w-sm">
+    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#1e1e1e] ">
+       <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
       <CardHeader>
         <CardTitle>Provider Portal</CardTitle>
         <CardDescription>
@@ -181,5 +182,7 @@ export function ProviderSignup() {
         </Button>
       </CardFooter>
     </Card>
+    </section>
+   
   );
 }

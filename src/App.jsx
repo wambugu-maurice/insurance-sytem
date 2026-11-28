@@ -13,6 +13,10 @@ import Preauths from "./components/sharedComponents/Preauths"
 import ProviderReports from "./components/sharedComponents/ProviderReports"
 import ActiveClaims from "./components/sharedComponents/ActiveClaims"
 import ActiveProviders from "./components/sharedComponents/ActiveProviders"
+import Login from "./pages/auth/Login"
+import { SysAdminSignup } from "./pages/auth/SysAdminSignup"
+import { ProviderSignup } from "./pages/auth/ProviderSignup"
+import { InsuranceSignup } from "./pages/auth/InsuranceSignup"
 
 function App() {
   return (
@@ -20,7 +24,7 @@ function App() {
        <Routes>
       <Route element={<ProtectedLayout allowdRoles={["provider"]}/>}>
         <Route path="/provider" element={<ProviderLayout />} >
-          <Route index element={<ProviderDashboard />} />
+          <Route path="" element={<ProviderDashboard />} />
           <Route path="visit" element={<Visits />}/>
           <Route path="preauths" element={<Preauths />}/>
           <Route path="providerreports" element={<ProviderReports />}/>
@@ -29,7 +33,7 @@ function App() {
 
       <Route element={<ProtectedLayout allowdRoles={["platform_admin"]}/>}>
         <Route path="/admin" element={<SysAdminLayout />} >
-          <Route index element={<SysAdminDashboard />} />
+          <Route path="" element={<SysAdminDashboard />} />
           <Route path="organizations" element={<Organizations />}/>
           <Route path="logs" element={<SystemLogs />}/>
         </Route>
@@ -37,11 +41,16 @@ function App() {
 
       <Route element={<ProtectedLayout allowdRoles={["insurance_admin"]}/>}>
         <Route path="/insurance" element={<InsuranceLayout />} >
-          <Route index element={<InsuranceDashboard />} />
+          <Route path="" element={<InsuranceDashboard />} />
           <Route path="active" element={<ActiveClaims />}/>
           <Route path="providers" element={<ActiveProviders />}/>
         </Route>
       </Route>
+
+      <Route path="/login" element={<Login />} />
+    <Route path="/signup/admin" element={<SysAdminSignup />} />
+    <Route path="/signup/provider" element={<ProviderSignup />} />
+    <Route path="/signup/insurance" element={<InsuranceSignup />} />
     </Routes>
     </BrowserRouter>
    
