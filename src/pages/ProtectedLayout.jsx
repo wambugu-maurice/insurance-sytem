@@ -1,4 +1,6 @@
+import { db } from "@/firebase"
 import { getAuth, onAuthStateChanged } from "firebase/auth"
+import { doc, getDoc } from "firebase/firestore"
 import { Loader } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Navigate, Outlet } from "react-router-dom"
@@ -11,9 +13,23 @@ function ProtectedLayout({allowdRoles}) {
   const auth = getAuth()
   
   useEffect(()=>{
-    const unsubscribe = onAuthStateChanged(auth,user=>{
+    const unsubscribe = onAuthStateChanged(auth,async(user)=>{
+      if(!user){
+        setLoggedUser(null)
+        setLoading(false)
+        return
+      }
+      
+      const userRef = doc(db,"users",user.uid);
+      const snapshot = await getDoc(userRef)
+
+      if(!snapshot.exists()){
+        setLoggedUser(null)
+        setLoading(false)
+      }
+
+      setLoggedUser({uid: user.uid,...snapshot.data()});
       setLoading(false)
-      setLoggedUser(!!user)
     },(err)=>{
       setError(err.message)
     })
@@ -22,9 +38,9 @@ function ProtectedLayout({allowdRoles}) {
   },[auth])
 
   if(loading) return <Loader />
-  if(!loggedUser) return <Navigate to='/login' replace={true} />
+  if(!loggedUser) return <Navigate to='/login' replace />
   if(!allowdRoles.includes(loggedUser.role)){
-    return <Navigate to='unathourized' replace={true} />
+    return <Navigate to='/unathourized' replace={true} />
   }
   return (
     <>

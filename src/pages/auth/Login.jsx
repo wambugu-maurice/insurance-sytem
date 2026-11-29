@@ -13,7 +13,7 @@ import loginUser from "@/hooks/LoginUser"
 import { useState } from "react"
 import toast from "react-hot-toast"
 import { Link, useNavigate } from "react-router-dom"
-import generateCode from "@/hooks/generateCode";
+import { auth } from "@/firebase";
 
 function Login() {
   const[loading,setLoading]=useState(false)
@@ -59,7 +59,7 @@ function Login() {
     try {
       // dashboard becomes whatever path the loginUser hook returns
       // say LoginUser returns /provider , dashboard becomes /provider
-      const dashboard = await loginUser(email,password)
+      const dashboard = await loginUser({auth,email,password})
       // this now becomes navigate("/provider")
       navivage(dashboard,{replace: true})
       

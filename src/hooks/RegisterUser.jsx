@@ -86,6 +86,8 @@ export async function registerUser({
       organizationType: orgDoc.organizationType,
       organizationCode,
       createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastLoginAt: null
     });
 
     // retunr the newly created user the the register func when creating the user

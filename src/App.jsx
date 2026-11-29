@@ -17,6 +17,7 @@ import Login from "./pages/auth/Login"
 import { SysAdminSignup } from "./pages/auth/SysAdminSignup"
 import { ProviderSignup } from "./pages/auth/ProviderSignup"
 import { InsuranceSignup } from "./pages/auth/InsuranceSignup"
+import Unathourized from "./pages/Unathourized"
 
 function App() {
   return (
@@ -47,7 +48,9 @@ function App() {
         </Route>
       </Route>
 
+      <Route path="/" element={<Login />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/unathourized" element={<Unathourized />}/>
     <Route path="/signup/admin" element={<SysAdminSignup />} />
     <Route path="/signup/provider" element={<ProviderSignup />} />
     <Route path="/signup/insurance" element={<InsuranceSignup />} />
