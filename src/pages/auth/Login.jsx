@@ -16,7 +16,7 @@ import { Link, useNavigate } from "react-router-dom"
 import { auth } from "@/firebase";
 
 function Login() {
-  const[loading,setLoading]=useState(false)
+  const[loading,setLoading]=useState(true)
   const[error,setError]=useState({})
   const[userData,setUserData]=useState({
     userName:"",

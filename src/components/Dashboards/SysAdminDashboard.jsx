@@ -1,7 +1,10 @@
+import AddOrganization from "../sharedComponents/AddOrganization"
 
 function SysAdminDashboard() {
   return (
-    <div>SysAdminDashboard</div>
+    <section>
+      <AddOrganization />
+    </section>
   )
 }
 
