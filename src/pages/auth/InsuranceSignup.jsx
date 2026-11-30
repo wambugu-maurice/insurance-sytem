@@ -45,15 +45,13 @@ export function InsuranceSignup() {
         userData;
       if (!userName) {
         newErrors.userName = "Please enter a username";
-        return;
       }
       if (!email) {
         newErrors.email = "please enter an email";
-        return;
+      
       }
       if (!password1) {
         newErrors.password1 = "please enter a password";
-        return;
       }
       if (!organizationCode) {
         newErrors.organizationCode = "Please provide the code";

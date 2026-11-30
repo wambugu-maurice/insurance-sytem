@@ -13,7 +13,9 @@ import loginUser from "@/hooks/LoginUser"
 import { useState } from "react"
 import toast from "react-hot-toast"
 import { Link, useNavigate } from "react-router-dom"
-import { auth } from "@/firebase";
+import { auth, db } from "@/firebase";
+import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
+import useUser from "@/hooks/useUser";
 
 function Login() {
   const[loading,setLoading]=useState(true)
@@ -23,6 +25,7 @@ function Login() {
     email:"",
     password:""
   })
+  const{loggedInUser}=useUser()
 
   const navivage = useNavigate()
 
@@ -41,11 +44,11 @@ function Login() {
     const {userName,email,password}=userData;
     if(!userName){
       newErrors.userName = "Please enter your username"
-      return
+    
     }
     if(!email){
       newErrors.email = "Please enter your email"
-      return
+   
     }
     if(!password){
       newErrors.password = "Please enter your password"
@@ -61,6 +64,8 @@ function Login() {
       // say LoginUser returns /provider , dashboard becomes /provider
       const dashboard = await loginUser({auth,email,password})
       // this now becomes navigate("/provider")
+      const userRef = doc(db,"users",loggedInUser.id)
+      await updateDoc(userRef,{lastLoginAt: serverTimestamp()})
       navivage(dashboard,{replace: true})
       
     } catch (err) {

@@ -17,6 +17,11 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import toast from "react-hot-toast";
+import { collection, doc, serverTimestamp, setDoc } from "firebase/firestore";
+import { db } from "@/firebase";
+import useUser from "@/hooks/useUser";
+import generateOrganizationCode from "@/hooks/generateCode";
 
 function AddOrganization() {
   const [formData, setFormData] = useState({
@@ -25,16 +30,65 @@ function AddOrganization() {
     email: "",
     phone: "",
   })
-  const[loading,setLoading]=useState(true)
+  const[loading,setLoading]=useState(false)
   const[error,setError]=useState({})
+  const{loggedInUser}=useUser()
+
 
   const handleFieldUpdate = (e) => {
   const { name, value } = e.target;
   setFormData((prev) => ({
     ...prev,
     [name]: value,
-  }));
-};
+  }))}
+
+  async function handleAddOrganization(e){
+    e.preventDefault()
+    setError({})
+  
+    const newErrors = {}
+
+    const{name,type,email,phone}=formData;
+    if(!name.trim()){
+      newErrors.name = "Please add organization name";
+    }
+    if(!type){
+      newErrors.type = "Please select organization type";
+    }
+    if(!email.trim()){
+      newErrors.email = "Please add organization email";
+    }
+    if(phone.trim() === "" || !Number.isFinite(phone)){
+      newErrors.phone = "Please enter a valid phone number";
+    }
+    setError(newErrors);
+    if(Object.keys(newErrors).length > 0){
+      return
+    }
+
+    setLoading(true)
+    try {
+      const organizationRef = doc(collection(db,"organizations"));
+      await setDoc(organizationRef,{
+        createdBy: loggedInUser?.id,
+        createdOn: serverTimestamp(),
+        organizationCode: generateOrganizationCode(),
+        organizationName: name.trim(),
+        organizationNameLower: name.trim().toLowerCase(),
+        organizationType: type.trim(),
+        status: "pending",
+        updatedOn: serverTimestamp()
+      })
+      
+      toast.success("Organization added")
+    } catch (err) {
+      setError({general: err.message})
+      toast.error(err.message)
+      
+    }finally{
+      setLoading(false)
+    }
+  }
 
 
   return (
@@ -44,7 +98,7 @@ function AddOrganization() {
         <Button variant="outline" className='bg-[#238b45] text-white'><IoIosAdd />Add Organization</Button>
       </AlertDialogTrigger>
       <AlertDialogContent className="bg-[#edf8e9]">
-        <form >
+        <form onSubmit={handleAddOrganization}>
           <AlertDialogHeader>
           <AlertDialogTitle>Add Organization details</AlertDialogTitle>
           <AlertDialogDescription >
@@ -64,12 +118,24 @@ function AddOrganization() {
             <div className="p-2 text-red-500">
               {error.name && <p>{error.name}</p>}
             </div>
-            <Label></Label>
+            <Label htmfor="email" className="p-2">Organization Email</Label>
+            <Input id="email" type="email" name="email" placeholder="stjames@gmail.com" className="bg-white"
+            value={formData.email} onChange={handleFieldUpdate} />
+            <div className="p-2 text-red-500">
+              {error.email && <p>{error.email}</p>}
+            </div>
+            <Label htmfor="phone" className="p-2">Organization Phone number</Label>
+            <Input id="phone" type="tel" placeholder="0700112288" className="bg-white" name="phone" />
+            <div className="p-2 text-red-500">
+              {error.phone && <p>{error.phone}</p>}
+            </div>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <Button type='submit' className='bg-[#238b45]'>Add</Button>
+          <Button type='submit' className='bg-[#238b45]' disabled={loading}>
+            {loading ? "Adding..." : "Add"}
+          </Button>
         </AlertDialogFooter>
         </form>
       </AlertDialogContent>
