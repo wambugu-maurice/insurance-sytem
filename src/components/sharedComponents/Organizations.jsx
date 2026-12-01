@@ -14,7 +14,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  onSnapshot,
 } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";

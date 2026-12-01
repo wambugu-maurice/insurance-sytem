@@ -18,7 +18,7 @@ import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import useUser from "@/hooks/useUser";
 
 function Login() {
-  const[loading,setLoading]=useState(true)
+  const[loading,setLoading]=useState(false)
   const[error,setError]=useState({})
   const[userData,setUserData]=useState({
     userName:"",
