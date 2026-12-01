@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { collection, doc, serverTimestamp, setDoc } from "firebase/firestore";
-import { db } from "@/firebase";
+import { auth, db } from "@/firebase";
 import useUser from "@/hooks/useUser";
 import generateOrganizationCode from "@/hooks/generateCode";
 
@@ -32,7 +32,7 @@ function AddOrganization() {
   })
   const[loading,setLoading]=useState(false)
   const[error,setError]=useState({})
-  const{loggedInUser}=useUser()
+  const{loggedInUser}=useUser(auth.currentUser?.uid)
 
 
   const handleFieldUpdate = (e) => {
@@ -40,7 +40,10 @@ function AddOrganization() {
   setFormData((prev) => ({
     ...prev,
     [name]: value,
-  }))}
+    
+  }))
+  setError({})
+}
 
   async function handleAddOrganization(e){
     e.preventDefault()
@@ -58,9 +61,9 @@ function AddOrganization() {
     if(!email.trim()){
       newErrors.email = "Please add organization email";
     }
-    if(phone.trim() === "" || !Number.isFinite(phone)){
-      newErrors.phone = "Please enter a valid phone number";
-    }
+  if (!/^\d{10}$/.test(phone.trim())) {
+  newErrors.phone = "Please enter a valid phone number";
+}
     setError(newErrors);
     if(Object.keys(newErrors).length > 0){
       return
@@ -72,10 +75,12 @@ function AddOrganization() {
       await setDoc(organizationRef,{
         createdBy: loggedInUser?.id,
         createdOn: serverTimestamp(),
+        email: email.trim(),
         organizationCode: generateOrganizationCode(),
         organizationName: name.trim(),
         organizationNameLower: name.trim().toLowerCase(),
         organizationType: type.trim(),
+        organizationPhone: phone.trim(),
         status: "pending",
         updatedOn: serverTimestamp()
       })
@@ -113,7 +118,7 @@ function AddOrganization() {
               {error.type && <p>{error.type}</p>}
             </div>
             <Label htmfor="organizationName" className="p-2">Organization Name</Label>
-            <Input id="organizationName" className="bg-white" placeholder="ST James clinic" value={formData.name}
+            <Input id="organizationName" name="name" className="bg-white" placeholder="ST James clinic" value={formData.name}
             onChange={handleFieldUpdate}/>
             <div className="p-2 text-red-500">
               {error.name && <p>{error.name}</p>}
@@ -125,7 +130,8 @@ function AddOrganization() {
               {error.email && <p>{error.email}</p>}
             </div>
             <Label htmfor="phone" className="p-2">Organization Phone number</Label>
-            <Input id="phone" type="tel" placeholder="0700112288" className="bg-white" name="phone" />
+            <Input id="phone" type="tel" placeholder="0700112288" className="bg-white" name="phone"
+            value={formData.phone} onChange={handleFieldUpdate} />
             <div className="p-2 text-red-500">
               {error.phone && <p>{error.phone}</p>}
             </div>

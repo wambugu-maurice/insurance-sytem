@@ -78,7 +78,7 @@ export async function registerUser({
     // role will be insurance_admin or provider
     await setDoc(docRef, {
       userId: user.uid,
-      userName,
+      userName: user.displayName,
       email,
       role,
       status: "pending",
