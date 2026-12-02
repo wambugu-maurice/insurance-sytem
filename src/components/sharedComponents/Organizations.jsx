@@ -17,11 +17,16 @@ import {
 } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import SearchBar from "./SearchBar";
+import useOrganizations from "@/hooks/UseOrganizations";
 
 function Organizations() {
   const [loading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [orgData, setOrgData] = useState([]);
+  const[searchTerm,setSearchTerm]=useState("")
+  const{data}=useOrganizations()
+  const[newData,setNewData]=useState([])
 
   useEffect(() => {
     async function fetchedData() {
@@ -51,9 +56,11 @@ function Organizations() {
     }
     fetchedData();
   }, []);
+
   return (
     <section>
       {loading && <p className="text-center mx-auto">Fecthing data...</p>}
+      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       {error ? (
         <p className="text-center mx-auto">{error}</p>
       ) : (
