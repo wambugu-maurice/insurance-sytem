@@ -21,13 +21,13 @@ function SysDashboardStats() {
     },[])
   return (
     <section className="flex">
-        <div className="bg-[#ffffff] w-60 h-35 m-5 items-center rounded-[10px]">
+        <div className="bg-[#238B45] w-60 h-35 m-5 items-center rounded-[10px] text-white">
             <div className="flex flex-col justify-center items-center ">
                 <h2 className="mt-10 font-bold text-3xl ">{active}</h2>
                 <p>Active organizations</p>
             </div>
         </div>
-        <div className="bg-[#ffffff] w-60 h-35 m-5 items-center rounded-[10px]">
+        <div className="bg-[#F4B942] w-60 h-35 m-5 items-center rounded-[10px]">
             <div className="flex flex-col justify-center items-center ">
                 <h2 className="mt-10 font-bold text-3xl ">{pending}</h2>
                 <p className="max-w-55 pl-4">Organizations pending approval</p>

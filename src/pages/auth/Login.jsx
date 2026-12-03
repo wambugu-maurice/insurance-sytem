@@ -62,9 +62,9 @@ function Login() {
     try {
       // dashboard becomes whatever path the loginUser hook returns
       // say LoginUser returns /provider , dashboard becomes /provider
-      const dashboard = await loginUser({auth,email,password})
+      const {dashboard,userId} = await loginUser({auth,email,password})
       // this now becomes navigate("/provider")
-      const userRef = doc(db,"users",loggedInUser.id)
+      const userRef = doc(db,"users",userId)
       await updateDoc(userRef,{lastLoginAt: serverTimestamp()})
       navivage(dashboard,{replace: true})
       
@@ -78,8 +78,8 @@ function Login() {
     
   }
   return (
-    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#1e1e1e] ">
-      <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
+    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#005A32] ">
+      <Card className="w-full max-w-sm bg-[#238B45] text-white">
       <CardHeader>
         <CardTitle>Login</CardTitle>
         <CardDescription className="text-white">

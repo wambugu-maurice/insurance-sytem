@@ -39,8 +39,9 @@ function SysAdminSidebar() {
         }
           
       </ul>
-      <div className="mt-auto mb-7">
-        <p className="p-5">Hello,{loggedInUser?.userName}</p>
+      <div className="mt-auto mb-7 p-4">
+        <p className="">Hello,{loggedInUser?.userName}</p>
+        <p className="pb-2">{loggedInUser?.role}</p>
       <LogoutModal />
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { db } from "@/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import {  doc, getDoc } from "firebase/firestore";
+import UseActivity from "./UseActivity";
 
 
 // dashboard to map to after logging in
@@ -9,8 +10,7 @@ const dashboardMap = {
   insurance_admin: "/insurance",
   provider: "/provider",
 };
-
-export default async function loginUser({auth,email,password}) {
+export default async function LoginUser({auth,email,password}) {
     // get user credentials 
     const userCredentials = await signInWithEmailAndPassword(auth,email,password)
 
@@ -35,7 +35,24 @@ export default async function loginUser({auth,email,password}) {
         throw new Error("Invalid user role")
     }
 
+    // system log func
+
+    await UseActivity({
+        action:"Login",
+        category:"Security",
+        description: "User login",
+        actor:{
+            uid: user.uid,
+            userName: userData?.userName,
+            role: userData?.role
+        }
+    })
+
     // return the mapped role path
-     return dashboard
+    return {
+    dashboard,
+    userId: user.uid,
+    userData
+}
     
 }

@@ -13,29 +13,50 @@ import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import toast from "react-hot-toast"
 import { useNavigate } from "react-router-dom"
+import UseActivity from "@/hooks/UseActivity"
+import useUser from "@/hooks/useUser"
 
 function LogoutModal() {
     const[loading,setLoading]=useState(false)
     const[error,setError]=useState("")
+    const{loggedInUser}=useUser()
 
     const auth = getAuth()
     const navigate = useNavigate()
-    async function handleSignOut() {
-        setError("")
-        setLoading(true)
-        try {
-            await signOut(auth)
-            toast.success("Log out succesfull")
-            navigate("/login")
-        } catch (err) {
-            setError(err.message)
-            toast.error(err.message)     
-        }finally{
-            setLoading(false)
-        }
 
-        
+    async function handleSignOut() {
+    setError("")
+    setLoading(true)
+
+   
+
+        // Record activity before signing out
+        try {
+            await UseActivity({
+                action: "Logout",
+                category: "Security",
+                description: "User logged out",
+                actor: {
+                      uid: auth.currentUser?.uid,
+                      userName: loggedInUser?.userName,
+                      role: loggedInUser?.role
+        }
+            })
+       
+
+        // Sign out after capturing and logging user information
+        await signOut(auth)
+
+        toast.success("Logout successful")
+        navigate("/login", { replace: true })
+
+    } catch (err) {
+        setError(err.message)
+        toast.error(err.message)
+    } finally {
+        setLoading(false)
     }
+}
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>

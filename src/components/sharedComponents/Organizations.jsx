@@ -24,6 +24,7 @@ function Organizations() {
   const [orgData, setOrgData] = useState([]);
  
   useEffect(() => {
+    
     async function fetchedData() {
       setError("");
       setIsLoading(true);
@@ -53,13 +54,13 @@ function Organizations() {
   }, []);
 
   return (
-    <section>
+    <section >
       {loading && <p className="text-center mx-auto">Fecthing data...</p>}
      
       {error ? (
         <p className="text-center mx-auto">{error}</p>
       ) : (
-        <Table>
+        <Table >
           <TableCaption>A list of all registered organizations.</TableCaption>
           <TableHeader>
             <TableRow>
@@ -71,7 +72,6 @@ function Organizations() {
               <TableHead>Code</TableHead>
               <TableHead>Phone Number</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Last updated on</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -94,7 +94,6 @@ function Organizations() {
                   <TableCell>{org.organizationCode}</TableCell>
                   <TableCell>{org.organizationPhone}</TableCell>
                   <TableCell>{org.status}</TableCell>
-                  <TableCell>{formatDate(org.updatedOn)}</TableCell>
                 </TableRow>
               ))
             )}

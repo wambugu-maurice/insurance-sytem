@@ -25,7 +25,7 @@ function TotalOrganizations() {
         return ()=> unsubscribe()
     },[])
   return (
-        <div className="bg-[#ffffff] w-60 h-30 m-5 items-center rounded-[10px]">
+        <div className="bg-[#238B45] w-60 h-35 m-5 items-center rounded-[10px] text-white">
             {loading && <p>Feching data...</p>}
             { error ? <p>{error.message}</p>:
             (<div className="flex flex-col justify-center items-center ">
