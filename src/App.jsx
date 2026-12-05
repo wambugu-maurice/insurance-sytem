@@ -7,12 +7,12 @@ import SysAdminDashboard from "./components/Dashboards/SysAdminDashboard"
 import InsuranceLayout from "./pages/InsuranceLayout"
 import InsuranceDashboard from "./components/Dashboards/InsuranceDashboard"
 import Organizations from "./components/sharedComponents/SysAdminComponents/Organizations"
-import SystemLogs from "./components/sharedComponents/SysAdminComponents/SysAdminLogs"
-import Visits from "./components/sharedComponents/Visits"
-import Preauths from "./components/sharedComponents/Preauths"
-import ProviderReports from "./components/sharedComponents/ProviderReports"
-import ActiveClaims from "./components/sharedComponents/ActiveClaims"
-import ActiveProviders from "./components/sharedComponents/ActiveProviders"
+import SysAdminLogs from "./components/sharedComponents/SysAdminComponents/SysAdminLogs"
+import Visits from "./components/sharedComponents/InsuranceComponents/Visits"
+import Preauths from "./components/sharedComponents/ProviderComponents/Preauths"
+import ProviderReports from "./components/sharedComponents/ProviderComponents/ProviderReports"
+import ActiveClaims from "./components/sharedComponents/InsuranceComponents/ActiveClaims"
+import ActiveProviders from "./components/sharedComponents/InsuranceComponents/ActiveProviders"
 import Login from "./pages/auth/Login"
 import { SysAdminSignup } from "./pages/auth/SysAdminSignup"
 import { ProviderSignup } from "./pages/auth/ProviderSignup"
@@ -36,7 +36,7 @@ function App() {
         <Route path="/admin" element={<SysAdminLayout />} >
           <Route path="" element={<SysAdminDashboard />} />
           <Route path="organizations" element={<Organizations />}/>
-          <Route path="logs" element={<SystemLogs />}/>
+          <Route path="logs" element={<SysAdminLogs />}/>
         </Route>
       </Route>
 

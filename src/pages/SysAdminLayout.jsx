@@ -1,4 +1,4 @@
-import SysAdminSidebar from "@/components/sharedComponents/SysAdminSidebar"
+import SysAdminSidebar from "@/components/sharedComponents/SysAdminComponents/SysAdminSidebar"
 import { Outlet } from "react-router-dom"
 
 function SysAdminLayout() {

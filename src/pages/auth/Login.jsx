@@ -76,7 +76,8 @@ function Login() {
     
   }
   return (
-    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#005A32] ">
+    <section className=" w-full min-h-screen  flex justify-center items-center 
+    bg-[url(/src/images/authImage.jpg)] bg-center bg-cover">
       <Card className="w-full max-w-sm bg-[#238B45] text-white">
       <CardHeader>
         <CardTitle>Login</CardTitle>

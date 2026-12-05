@@ -1,4 +1,4 @@
-import ProviderSidebar from "@/components/sharedComponents/ProviderSidebar"
+import ProviderSidebar from "@/components/sharedComponents/ProviderComponents/ProviderSidebar"
 import { Outlet } from "react-router-dom"
 
 function ProviderLayout() {

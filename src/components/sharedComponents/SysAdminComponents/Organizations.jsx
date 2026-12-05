@@ -60,11 +60,11 @@ function Organizations() {
       {error ? (
         <p className="text-center mx-auto">{error}</p>
       ) : (
-        <Table >
+        <Table className="mt-10">
           <TableCaption>A list of all registered organizations.</TableCaption>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[100]">Organization Name</TableHead>
+              <TableHead >Organization Name</TableHead>
               <TableHead>Organization Type</TableHead>
               <TableHead>Registered By</TableHead>
               <TableHead>Email</TableHead>
@@ -83,7 +83,7 @@ function Organizations() {
               </TableRow>
             ) : (
               orgData.map((org) => (
-                <TableRow key={org.id}>
+                <TableRow key={org.id}  className="even:bg-muted/50 hover:bg-muted cursor-pointer">
                   <TableCell className="font-medium">
                     {org.organizationName}
                   </TableCell>

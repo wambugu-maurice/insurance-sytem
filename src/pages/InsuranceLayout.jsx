@@ -1,4 +1,4 @@
-import InsuranceSidebar from "@/components/sharedComponents/InsuranceSidebar"
+import InsuranceSidebar from "@/components/sharedComponents/InsuranceComponents/InsuranceSidebar"
 import { Outlet } from "react-router-dom"
 
 function InsuranceLayout() {

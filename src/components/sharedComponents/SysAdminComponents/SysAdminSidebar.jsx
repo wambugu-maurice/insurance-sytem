@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 import { RxDashboard } from "react-icons/rx";
 import { SiWorldhealthorganization } from "react-icons/si";
 import { AiOutlineAudit } from "react-icons/ai";
-import LogoutModal from "./LogoutModal";
+import LogoutModal from "@/components/sharedComponents/LogoutModal";
 import useUser from "@/hooks/useUser";
 
 function SysAdminSidebar() {
@@ -24,8 +24,8 @@ function SysAdminSidebar() {
     }
   ]
   return (
-    <section className="flex w-50 bg-[#c7e9c0] flex-col ">
-      <ul className="mt-10">
+    <section className="flex w-50 bg-[#c7e9c0] flex-col">
+      <ul className="mt-10 fixed">
         {
           links.map((link)=>
           <div key={link.path} className="flex ml-10 mt-5">
