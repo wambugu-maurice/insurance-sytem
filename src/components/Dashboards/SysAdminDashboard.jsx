@@ -1,6 +1,6 @@
-import AddOrganization from "../sharedComponents/AddOrganization"
-import SysDashboardStats from "../sharedComponents/SysDashboardStats"
-import TotalOrganizations from "../sharedComponents/TotalOrganizations"
+import AddOrganization from "../sharedComponents/SysAdminComponents/AddOrganization"
+import SysDashboardStats from "../sharedComponents/SysAdminComponents/SysDashboardStats"
+import TotalOrganizations from "../sharedComponents/SysAdminComponents/TotalOrganizations"
 
 function SysAdminDashboard() {
   return (

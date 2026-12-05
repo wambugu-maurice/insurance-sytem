@@ -1,11 +1,11 @@
 import { db } from "@/firebase"
 import { addDoc, collection, serverTimestamp } from "firebase/firestore"
 
-export default async function UseActivity({
+export default async function UseSysActivity({
     actor,action,category,description,target = null,metadata = {}
 }){
     try {
-        await addDoc(collection(db,"systemLogs"),{
+        await addDoc(collection(db,"SysAdminLogs"),{
             action,
             category,
             description,

@@ -1,4 +1,4 @@
-import { getAuth, signOut } from "firebase/auth"
+import { getAuth, signOut } from "firebase/auth";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -8,55 +8,51 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
-import { useState } from "react"
-import toast from "react-hot-toast"
-import { useNavigate } from "react-router-dom"
-import UseActivity from "@/hooks/UseActivity"
-import useUser from "@/hooks/useUser"
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+import UseActivity from "@/hooks/UseSysActivity";
+import useUser from "@/hooks/useUser";
 
 function LogoutModal() {
-    const[loading,setLoading]=useState(false)
-    const[error,setError]=useState("")
-    const{loggedInUser}=useUser()
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const { loggedInUser } = useUser();
 
-    const auth = getAuth()
-    const navigate = useNavigate()
+  const auth = getAuth();
+  const navigate = useNavigate();
 
-    async function handleSignOut() {
-    setError("")
-    setLoading(true)
+  async function handleSignOut() {
+    setError("");
+    setLoading(true);
 
-   
+    // Record activity before signing out
+    try {
+      await UseActivity({
+        action: "Logout",
+        category: "Security",
+        description: "User logged out",
+        actor: {
+          uid: auth.currentUser?.uid,
+          userName: loggedInUser?.userName,
+          role: loggedInUser?.role,
+        },
+      });
 
-        // Record activity before signing out
-        try {
-            await UseActivity({
-                action: "Logout",
-                category: "Security",
-                description: "User logged out",
-                actor: {
-                      uid: auth.currentUser?.uid,
-                      userName: loggedInUser?.userName,
-                      role: loggedInUser?.role
-        }
-            })
-       
+      // Sign out after capturing and logging user information
+      await signOut(auth);
 
-        // Sign out after capturing and logging user information
-        await signOut(auth)
-
-        toast.success("Logout successful")
-        navigate("/login", { replace: true })
-
+      toast.success("Logout successful");
+      navigate("/login", { replace: true });
     } catch (err) {
-        setError(err.message)
-        toast.error(err.message)
+      setError(err.message);
+      toast.error(err.message);
     } finally {
-        setLoading(false)
+      setLoading(false);
     }
-}
+  }
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -84,7 +80,7 @@ function LogoutModal() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }
 
-export default LogoutModal
+export default LogoutModal;

@@ -15,7 +15,6 @@ import toast from "react-hot-toast"
 import { Link, useNavigate } from "react-router-dom"
 import { auth, db } from "@/firebase";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import useUser from "@/hooks/useUser";
 
 function Login() {
   const[loading,setLoading]=useState(false)
@@ -25,7 +24,6 @@ function Login() {
     email:"",
     password:""
   })
-  const{loggedInUser}=useUser()
 
   const navivage = useNavigate()
 
