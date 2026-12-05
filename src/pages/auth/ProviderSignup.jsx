@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { registerUser } from "../../hooks/RegisterUser";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export function ProviderSignup() {
   const [loading, setLoading] = useState(false);
@@ -80,18 +80,19 @@ export function ProviderSignup() {
     }
   }
   return (
-    <section className=" w-full min-h-screen  flex justify-center items-center bg-[#1e1e1e] ">
-       <Card className="w-full max-w-sm bg-[#4d4d4d] text-white">
+    <section className=" w-full min-h-screen  flex justify-center items-center 
+    bg-[url(/src/images/authImage.jpg)] bg-center bg-cover ">
+       <Card className="w-full max-w-sm text-white bg-[#238B45]">
       <CardHeader>
         <CardTitle>Provider Portal</CardTitle>
-        <CardDescription>
+        <CardDescription className='text-white'>
           Enter your credentials to create a provider portal
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form" onSubmit={handleSignUp}>
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-2">
+          <div className="flex flex-col gap-2">
+            <div className="grid gap-1">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
@@ -101,29 +102,29 @@ export function ProviderSignup() {
                 value={userData.email}
                 onChange={handleFieldChange}
               />
-              <div className="p-3">
+              <div className="p-1">
                 {error.email && <p className="text-red-500">{error.email}</p>}
               </div>
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-1">
               <div className="flex items-center">
                 <Label htmlFor="username">UserName</Label>
               </div>
               <Input
                 id="username"
                 type="text"
-                name="username"
+                name="userName"
                 value={userData.userName}
                 onChange={handleFieldChange}
                 placeholder="St John clinic"
               />
-              <div className="p-3">
+              <div className="p-1">
                 {error.userName && (
                   <p className="text-red-500">{error.userName}</p>
                 )}
               </div>
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-1">
               <div className="flex items-center">
                 <Label htmlFor="password1">Password</Label>
               </div>
@@ -134,13 +135,13 @@ export function ProviderSignup() {
                 value={userData.password1}
                 onChange={handleFieldChange}
               />
-              <div className="p-3">
+              <div className="p-1">
                 {error.password1 && (
                   <p className="text-red-500">{error.password1}</p>
                 )}
               </div>
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-1">
               <div className="flex items-center">
                 <Label htmlFor="password2">Confirm Password</Label>
               </div>
@@ -151,13 +152,13 @@ export function ProviderSignup() {
                 value={userData.password2}
                 onChange={handleFieldChange}
               />
-              <div className="p-3">
+              <div className="p-1">
                 {error.password2 && (
                   <p className="text-red-500">{error.password2}</p>
                 )}
               </div>
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-1">
               <div className="flex items-center">
                 <Label htmlFor="orgCode">Organization Code</Label>
               </div>
@@ -168,19 +169,26 @@ export function ProviderSignup() {
                 onChange={handleFieldChange}
                 type="password"
               />
+              <div className="p-1">
+                {error.organizationCode && (
+                  <p className="text-red-500">{error.organizationCode}</p>
+                )}
+              </div>
             </div>
           </div>
         </form>
       </CardContent>
-      <CardFooter className="flex-col gap-2">
+      <CardFooter className="flex-col gap-1">
         <Button
+
           variant="outline"
-          className="w-full"
+          className="w-full text-black"
           form="form"
           disabled={loading}
         >
           {loading ? "signing up..." : "Signup"}
         </Button>
+        <p>Already have an account?</p><Link to='/login' className="text-blue-600 text-[20px]">Login</Link>
       </CardFooter>
     </Card>
     </section>

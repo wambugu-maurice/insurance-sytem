@@ -10,7 +10,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import {  useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import UseActivity from "@/hooks/UseSysActivity";
@@ -53,6 +53,9 @@ function LogoutModal() {
       setLoading(false);
     }
   }
+
+  
+
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
