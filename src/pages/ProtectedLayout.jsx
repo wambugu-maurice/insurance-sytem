@@ -1,7 +1,7 @@
 import { db } from "@/firebase"
 import { getAuth, onAuthStateChanged } from "firebase/auth"
 import { doc, getDoc } from "firebase/firestore"
-import { Loader } from "lucide-react"
+import { SpinnerSize } from "@/components/sharedComponents/Loader"
 import { useEffect, useState } from "react"
 import { Navigate, Outlet } from "react-router-dom"
 
@@ -37,7 +37,7 @@ function ProtectedLayout({allowdRoles}) {
     return ()=> unsubscribe()
   },[auth])
 
-  if(loading) return <Loader />
+  if(loading) return <SpinnerSize />
   if(!loggedUser) return <Navigate to='/login' replace />
   if(!allowdRoles.includes(loggedUser.role)){
     return <Navigate to='/unathourized' replace={true} />
