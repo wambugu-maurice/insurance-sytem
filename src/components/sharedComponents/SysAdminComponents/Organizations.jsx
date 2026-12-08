@@ -12,8 +12,14 @@ import formatDate from "@/hooks/useDate";
 import {
   collection,
   doc,
+  endBefore,
   getDoc,
   getDocs,
+  limit,
+  limitToLast,
+  orderBy,
+  query,
+  startAfter,
 } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -22,9 +28,13 @@ function Organizations() {
   const [loading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [orgData, setOrgData] = useState([]);
+  const[firstDoc,setFirstDoc]=useState(null)
+  const[lastDoc,setLastDoc]=useState(null)
+  const[hasMore,setHasMore]=useState(true)
+  const[currentPage,setCurrentPage]=useState(1)
+  const page_Size = 10
  
   useEffect(() => {
-    
     async function fetchedData() {
       setError("");
       setIsLoading(true);
@@ -33,7 +43,6 @@ function Organizations() {
         const data = await Promise.all(
           querySnap.docs.map(async (orgsnap) => {
             const orgData = orgsnap.data();
-
             const userSnap = await getDoc(doc(db, "users", orgData.createdBy));
             return {
               id: orgsnap.id,
@@ -43,6 +52,8 @@ function Organizations() {
           }),
         );
         setOrgData(data);
+        setHasMore(querySnap.docs.length === page_Size)
+        setLastDoc(querySnap.docs[querySnap.docs.length - 1] || null)
       } catch (err) {
         setError(err.message);
         toast.error(err.message);
@@ -52,6 +63,51 @@ function Organizations() {
     }
     fetchedData();
   }, []);
+
+  async function handleNext(){
+    if(!hasMore || loading) return;
+    setError("")
+    setIsLoading(true)
+
+    try {
+        const nextQuery = query(collection(db,"organizations"),orderBy("createdOn","desc"),startAfter(lastDoc),limit(page_Size));
+
+        const snapshot = await getDocs(nextQuery);
+        if(snapshot.empty){
+          setHasMore(false)
+        }
+        setOrgData(snapshot.docs.map(doc =>({id: doc.id,...doc.data()})));
+        setHasMore(snapshot.docs.length === page_Size)
+        setCurrentPage(prev => prev + 1)
+        setLastDoc(snapshot.docs[snapshot.docs.length - 1] || null)
+        setFirstDoc(snapshot.docs[0])
+    } catch (err) {
+      setError(err.message || "Failed to fetch data")
+      
+    }finally{
+      setIsLoading(true)
+    }
+  }
+
+  async function handlePrevious() {
+    if(currentPage === 1 || loading) return;
+    setError("")
+    setIsLoading(true)
+    try {
+      const previousQuery = query(collection(db,"organizations"),orderBy("createdOn","desc"),endBefore(firstDoc),limitToLast(page_Size));
+
+      const snapshot = await getDocs(previousQuery);
+      setOrgData(snapshot.docs.map((doc)=>({id: doc.id,...doc.data()})))
+      setLastDoc(snapshot.docs.at(-1))
+      setFirstDoc(snapshot.docs[0])
+      setCurrentPage(prev => prev - 1)
+    } catch (err) {
+      setError(err.message || "Failed to fetch")
+    }finally{
+      setIsLoading(false)
+    }
+    
+  }
 
   return (
     <section >
@@ -100,6 +156,23 @@ function Organizations() {
           </TableBody>
         </Table>
       )}
+      <div className="mx-auto flex static">
+        <button
+          onClick={handlePrevious}
+          disabled={currentPage === 1 || loading}
+          className="bg-[#1F2937] p-1 w-15 rounded-[10px] text-white"
+        >
+          Back
+        </button>
+        <span className="p-2">Page {currentPage}</span>
+        <button
+          onClick={handleNext}
+          disabled={loading || !hasMore}
+          className="bg-[#1F2937] p-1 w-15 rounded-[10px] text-white"
+        >
+          Next
+        </button>
+      </div>
     </section>
   );
 }

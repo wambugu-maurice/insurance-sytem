@@ -3,9 +3,9 @@ import { Outlet } from "react-router-dom"
 
 function InsuranceLayout() {
   return (
-    <section className="flex w-full h-full">
+    <section className="flex w-full h-screen">
       <InsuranceSidebar />
-      <main className="flex-1">
+      <main className="flex-1 bg-[#edf8e9]">
         <Outlet />
       </main>
     </section>

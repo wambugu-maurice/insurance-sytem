@@ -1,7 +1,14 @@
+import AddProvider from "../sharedComponents/InsuranceComponents/AddProvider"
 
 function InsuranceDashboard() {
   return (
-    <div>InsuranceDashboard</div>
+    <section>
+      <div>
+        <div>
+          <AddProvider />
+        </div>
+      </div>
+    </section>
   )
 }
 
