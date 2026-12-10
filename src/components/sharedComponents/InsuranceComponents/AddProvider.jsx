@@ -70,6 +70,7 @@ function AddProvider() {
                     organizationPhone: phone.trim(),
                     status: "pending",
                     updatedOn: serverTimestamp(),
+                    belongsTo: loggedInUser?.userName
                   });
                 await UseSysActivity({
                     action: "Provider Addition",
@@ -97,7 +98,7 @@ function AddProvider() {
     <section>
         <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="outline">Add Provider</Button>
+        <Button variant="outline " className="bg-[#238B45] text-white p-2 w-40 ml-3"> + Add Provider</Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <form onSubmit={handleAddProvider}>
