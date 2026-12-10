@@ -20,6 +20,7 @@ import { useState } from "react"
 import toast from "react-hot-toast"
 
 function AddProvider() {
+    const[open,setOpen]=useState(false)
     const[loading,setLoading]=useState(false)
     const[error,setError]=useState({})
     const[providerData,setProviderData]=useState({
@@ -84,6 +85,12 @@ function AddProvider() {
                 });
 
             toast.success("Provider added");
+            setProviderData({
+                name: "",
+                email: "",
+                phone: "",
+            })
+            setOpen(false)
             
         } catch (err) {
             setError({general: err.message})
@@ -96,7 +103,7 @@ function AddProvider() {
     
   return (
     <section>
-        <AlertDialog>
+        <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button variant="outline " className="bg-[#238B45] text-white p-2 w-40 ml-3"> + Add Provider</Button>
       </AlertDialogTrigger>

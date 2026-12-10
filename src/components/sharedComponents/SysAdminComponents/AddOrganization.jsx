@@ -25,6 +25,7 @@ import generateOrganizationCode from "@/hooks/generateCode";
 import UseActivity from "@/hooks/UseSysActivity";
 
 function AddOrganization() {
+  const[open,setOpen]=useState(false)
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -96,6 +97,10 @@ function AddOrganization() {
       });
 
       toast.success("Organization added");
+      setFormData({name: "",
+                    type: "",
+                    email: "",
+                    phone: "",})
     } catch (err) {
       setError({ general: err.message });
       toast.error(err.message);
@@ -106,7 +111,7 @@ function AddOrganization() {
 
   return (
     <section>
-      <AlertDialog>
+      <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogTrigger asChild>
           <Button variant="outline" className="bg-[#238b45] text-white">
             <IoIosAdd />
