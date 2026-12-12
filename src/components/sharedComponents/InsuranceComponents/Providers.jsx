@@ -8,12 +8,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { db } from "@/firebase";
+import formatDate from "@/hooks/useDate";
 import useUser from "@/hooks/useUser";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-function ActiveProviders() {
+function Providers() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [activeProviders, setActiveProviders] = useState([]);
@@ -31,8 +32,7 @@ function ActiveProviders() {
       try {
         const fetchQuery = query(
           collection(db, "providers"),
-          where("belongsTo", "==", loggedInUser.userName),
-          where("status", "==", "active"),
+          where("belongsTo", "==", loggedInUser?.userName)
         );
         const snapshot = await getDocs(fetchQuery);
         setActiveProviders(
@@ -49,10 +49,12 @@ function ActiveProviders() {
       fetchData();
     }
   }, [loggedInUser, userLoading]);
+
+  let rowNo = 1;
   
 
   return (
-    <section>
+    <section className="ml-50">
       {activeProviders.length === 0 ? (
         <Table className="flex items-center justify-center text-3xl p-10">
           <TableHeader>
@@ -62,32 +64,35 @@ function ActiveProviders() {
           </TableHeader>
         </Table>
       ) : (
-        <Table>
-          <TableCaption>A list of your active providers.</TableCaption>
+        <Table className='bg-[#EDF8E9] mt-10 w-250 ml-5'>
+          <TableCaption>A list of your providers.</TableCaption>
           <TableHeader>
             <TableRow>
+              <TableHead>No</TableHead>
               <TableHead>Name</TableHead>
-              <TableHead>Provider code</TableHead>
               <TableHead>Phone number</TableHead>
+              <TableHead>Addded on</TableHead>
               <TableHead>Status</TableHead>
+              
             </TableRow>
           </TableHeader>
           {error && <p>{error}</p>}
           {loading && <p>Fetching data...</p>}
-            {activeProviders.map((active) => (
-              <TableBody key={active.id}>
+            <TableBody>
+              {activeProviders?.map((active) => (
                 <TableRow key={active.id}>
+                  <TableCell>{rowNo ++}</TableCell>
                   <TableCell>{active.organizationName}</TableCell>
-                  <TableCell>{active.organizationCode}</TableCell>
                   <TableCell>{active.organizationPhone}</TableCell>
-                  <TableCell>{active.status}</TableCell>
+                  <TableCell>{formatDate(active.createdOn)}</TableCell>
+                  <TableCell className={active.status === "pending" ? "text-red-500": "text-green-400"}>{active.status}</TableCell>
                 </TableRow>
-              </TableBody>
-            ))}
+              ))}
+            </TableBody>
         </Table>
       )}
     </section>
   );
 }
 
-export default ActiveProviders;
+export default Providers;

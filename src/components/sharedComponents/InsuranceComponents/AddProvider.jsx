@@ -11,7 +11,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { db } from "@/firebase"
-import generateOrganizationCode from "@/hooks/generateCode"
 import UseSysActivity from "@/hooks/UseSysActivity"
 import useUser from "@/hooks/useUser"
 import { collection, doc, serverTimestamp, setDoc } from "firebase/firestore"
@@ -64,7 +63,6 @@ function AddProvider() {
                     createdBy: loggedInUser?.id,
                     createdOn: serverTimestamp(),
                     email: email.trim(),
-                    organizationCode: generateOrganizationCode(),
                     organizationName: name.trim(),
                     organizationNameLower: name.trim().toLowerCase(),
                     organizationType: "healthCare",

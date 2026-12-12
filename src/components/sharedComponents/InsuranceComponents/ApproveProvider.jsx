@@ -72,16 +72,16 @@ function ApproveProvider() {
                     </TableBody>
                 </Table>
             ):(
-                <Table className="mt-10 text-white">
+                <Table className="text-black bg-[#EDF8E9] mt-10 w-250 ml-5">
                     <TableCaption className='text-black'>Pending approvals.</TableCaption>
                     <TableHeader>
                         <TableRow >
-                        <TableHead className="text-white font-bold">No</TableHead>
-                        <TableHead className="text-white font-bold">Name</TableHead>
-                        <TableHead className="text-white font-bold">Registered on</TableHead>
-                        <TableHead className="text-white font-bold">Type</TableHead>
-                        <TableHead className="text-white font-bold">Status</TableHead>
-                        <TableHead className="text-white font-bold">Action</TableHead>
+                        <TableHead className="font-bold">No</TableHead>
+                        <TableHead className="font-bold">Name</TableHead>
+                        <TableHead className="font-bold">Registered on</TableHead>
+                        <TableHead className="font-bold">Type</TableHead>
+                        <TableHead className="font-bold">Status</TableHead>
+                        <TableHead className="font-bold">Action</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -92,9 +92,9 @@ function ApproveProvider() {
                                     <TableCell>{org.organizationName}</TableCell>
                                     <TableCell>{formatDate(org.createdOn)}</TableCell>
                                     <TableCell>{org.organizationType}</TableCell>
-                                    <TableCell>{org.status}</TableCell>
+                                    <TableCell className={org.status === "pending" ? "text-red-500" : "text-black"}>{org.status}</TableCell>
                                     <TableCell>
-                                        <button className="bg-[#238b45] p-3 rounded-[10px]" disabled={loading} onClick={()=>handleUpdate(org.id)}>
+                                        <button className="bg-[#238b45] p-3 rounded-[10px] text-white" disabled={loading} onClick={()=>handleUpdate(org.id)}>
                                             {loading ? "Updating...":"Activate"}
                                         </button>
                                     </TableCell>
