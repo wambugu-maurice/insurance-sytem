@@ -17,6 +17,7 @@ import { collection, doc, serverTimestamp, setDoc } from "firebase/firestore"
 import { Label } from "@/components/ui/label"
 import { useState } from "react"
 import toast from "react-hot-toast"
+import generateOrganizationCode from "@/hooks/generateCode"
 
 function AddProvider() {
     const[open,setOpen]=useState(false)
@@ -65,6 +66,7 @@ function AddProvider() {
                     email: email.trim(),
                     organizationName: name.trim(),
                     organizationNameLower: name.trim().toLowerCase(),
+                    organizationCode: generateOrganizationCode(),
                     organizationType: "healthCare",
                     organizationPhone: phone.trim(),
                     status: "pending",

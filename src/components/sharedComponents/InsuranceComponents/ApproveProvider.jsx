@@ -80,6 +80,7 @@ function ApproveProvider() {
                         <TableHead className="font-bold">Name</TableHead>
                         <TableHead className="font-bold">Registered on</TableHead>
                         <TableHead className="font-bold">Type</TableHead>
+                        <TableHead className="font-bold">Code</TableHead>
                         <TableHead className="font-bold">Status</TableHead>
                         <TableHead className="font-bold">Action</TableHead>
                         </TableRow>
@@ -92,6 +93,7 @@ function ApproveProvider() {
                                     <TableCell>{org.organizationName}</TableCell>
                                     <TableCell>{formatDate(org.createdOn)}</TableCell>
                                     <TableCell>{org.organizationType}</TableCell>
+                                    <TableCell>{org.organizationCode}</TableCell>
                                     <TableCell className={org.status === "pending" ? "text-red-500" : "text-black"}>{org.status}</TableCell>
                                     <TableCell>
                                         <button className="bg-[#238b45] p-3 rounded-[10px] text-white" disabled={loading} onClick={()=>handleUpdate(org.id)}>

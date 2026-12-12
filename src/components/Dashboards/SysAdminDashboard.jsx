@@ -5,7 +5,7 @@ import TotalOrganizations from "../sharedComponents/SysAdminComponents/TotalOrga
 
 function SysAdminDashboard() {
   return (
-    <section className="h-full ml-50 ">
+    <section className="h-full ml-10 ">
       <div className="flex">
           <div className="flex">
             <TotalOrganizations />
@@ -17,7 +17,7 @@ function SysAdminDashboard() {
           </div>
       </div> 
       <div className="w-full  h-103">
-        <div className="bg-[#74C476] w-3/5 h-full rounded-2xl">
+        <div className="bg-[#74C476] w-4/5 h-full rounded-2xl">
           <PendingOrganizations />
         </div>
         <div></div>
