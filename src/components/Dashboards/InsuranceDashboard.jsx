@@ -1,18 +1,20 @@
 import AddClient from "../sharedComponents/InsuranceComponents/AddClient"
 import AddCompany from "../sharedComponents/InsuranceComponents/AddCompany"
 import AddProvider from "../sharedComponents/InsuranceComponents/AddProvider"
+import InsuredClients from "../sharedComponents/InsuranceComponents/InsuredClients"
 import PendingProviders from "../sharedComponents/InsuranceComponents/PendingProviders"
 import TotalProviders from "../sharedComponents/InsuranceComponents/TotalProviders"
 
 function InsuranceDashboard() {
   return (
     <section className=" h-full">
-      <div className="m-5 flex">
-        <div>
+      <div className="m-5 flex gap-2">
+        <div className="">
           <PendingProviders />
         </div>
-        <div>
+        <div className="flex gap-3">
           <TotalProviders />
+          <InsuredClients />
         </div>
         <div>
           <AddProvider />

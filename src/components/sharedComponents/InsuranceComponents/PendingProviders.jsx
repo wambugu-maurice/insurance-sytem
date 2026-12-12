@@ -43,7 +43,7 @@ function PendingProviders() {
             { error ? <p>{error.message}</p>:
             (<div className="flex flex-col justify-center items-center ">
                 <h2 className="mt-10 font-bold text-3xl ">{pendingProviders.length}</h2>
-                <p>Providers pending approval</p>
+                <p>Provider(s) pending approval</p>
             </div>
             )}  
         </div>

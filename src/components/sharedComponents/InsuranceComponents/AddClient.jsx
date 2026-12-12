@@ -1,19 +1,18 @@
-import { AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { db } from "@/firebase"
 import UseSysActivity from "@/hooks/UseSysActivity"
 import useUser from "@/hooks/useUser"
 import { collection, doc, serverTimestamp, setDoc } from "firebase/firestore"
-import { AlertDialog } from "radix-ui"
 import { useState } from "react"
 import toast from "react-hot-toast"
 
 function AddClient() {
     const[error,setError]=useState({})
     const[loading,setLoading]=useState(false)
-    const[newClient,setNewClient]=useState({name:"",phone:"",email:""})
-    const[open,setOpen]=useState(false)
+    const[newClient,setNewClient]=useState({name:"",phone:"",email:"",amount:""})
+    const[isOpen,setIsOpen]=useState(false)
     const{loggedInUser}=useUser()
 
     function handleFieldUpadate(e){
@@ -27,7 +26,7 @@ function AddClient() {
 
         setError({})
         const newErrors = {}
-        const{name,email,phone}=newClient;
+        const{name,email,phone,amount}=newClient;
         if(!name.trim()){
             newErrors.name = "Please provide client name"
         }
@@ -37,6 +36,13 @@ function AddClient() {
         if (!/^\d{10}$/.test(phone.trim())) {
         newErrors.phone = "Please enter a valid phone number";
         }
+        if(amount.trim() === ""){
+            newErrors.amount = "Please enter an amount";
+        }
+        if(!Number.isFinite(Number(amount))){
+            newErrors.amount = "Please enter a valid number";
+        }
+            
         setError(newErrors)
         if(Object.keys(newErrors).length > 0){
             return
@@ -55,7 +61,8 @@ function AddClient() {
                                             organizationPhone: phone.trim(),
                                             status: "pending",
                                             updatedOn: serverTimestamp(),
-                                            belongsTo: loggedInUser?.userName
+                                            belongsTo: loggedInUser?.userName,
+                                            inusredAmount: amount.trim()
                                           });
                                         await UseSysActivity({
                                             action: "Client Addition",
@@ -67,8 +74,8 @@ function AddClient() {
                                             role: loggedInUser?.role,
                                             },
                                         })
-                setNewClient({name:"",phone:"",email:""})
-                setOpen(false)
+                setNewClient({name:"",phone:"",email:"",amount:""})
+                setIsOpen(false)
                 toast.success("Client added")
             
         } catch (err) {
@@ -80,9 +87,10 @@ function AddClient() {
     }
   return (
     <section>
-        <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
             <AlertDialogTrigger asChild>
-                <Button variant="outline" className="bg-[#238B45] text-white p-2 w-40 ml-3 mt-2">+ Add Client</Button>
+                <Button variant="outline" className="bg-[#238B45] text-white p-2 w-40 
+                ml-3 mt-2">+ Add Client</Button>
             </AlertDialogTrigger>
             
             <AlertDialogContent>
@@ -98,16 +106,23 @@ function AddClient() {
                 </div>
 
                 <label htmlFor="clientEmail">Client Email</label>
-                <Input type="email" name="email" placeholder="safaricomplc@gmail.com" value={newClient.email} onChange={handleFieldUpadate} />
+                <Input type="email" name="email" placeholder="johndoe@gmail.com" value={newClient.email} onChange={handleFieldUpadate} />
                 <div className="p-2 text-red-500">
                 {error.email && <p >{error.email}</p>}
                 </div>
 
-                <label htmlFor="companyPhone">Client Phone</label>
+                <label htmlFor="clientPhone">Client Phone</label>
                 <Input type="number" name="phone" placeholder="0710303840" value={newClient.phone} onChange={handleFieldUpadate} />
                 <div className="p-2 text-red-500">
                 {error.phone && <p >{error.phone}</p>}
                 </div>
+
+                <label htmlFor="clientAmount">Client Insured Amount</label>
+                <Input type="number" name="amount" placeholder="kes 100,000" value={newClient.amount} onChange={handleFieldUpadate} />
+                <div className="p-2 text-red-500">
+                {error.amount && <p >{error.amount}</p>}
+                </div>
+                
                 </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
