@@ -5,7 +5,7 @@ import TotalOrganizations from "../sharedComponents/SysAdminComponents/TotalOrga
 
 function SysAdminDashboard() {
   return (
-    <section className="w-full h-screen">
+    <section className="h-full ml-50 ">
       <div className="flex">
           <div className="flex">
             <TotalOrganizations />

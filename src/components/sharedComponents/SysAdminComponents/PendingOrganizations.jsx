@@ -58,7 +58,6 @@ function PendingOrganizations() {
             toast.success("Organization activated!")    
         } catch (err) {
             setError(err.message)
-            console.error(err.message)
             toast.error("Failed to update",err)   
         }  finally{
             setLoading(false)

@@ -30,7 +30,7 @@ function ActiveProviders() {
       }
       try {
         const fetchQuery = query(
-          collection(db, "organizations"),
+          collection(db, "providers"),
           where("belongsTo", "==", loggedInUser.userName),
           where("status", "==", "active"),
         );
@@ -49,7 +49,7 @@ function ActiveProviders() {
       fetchData();
     }
   }, [loggedInUser, userLoading]);
-  console.log(activeProviders);
+  
 
   return (
     <section>

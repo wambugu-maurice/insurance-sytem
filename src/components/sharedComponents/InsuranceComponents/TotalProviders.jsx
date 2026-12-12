@@ -1,6 +1,6 @@
 import { db } from "@/firebase"
 import useUser from "@/hooks/useUser"
-import { collection, getDocs, query, where } from "firebase/firestore"
+import { collection, getCountFromServer,query, where } from "firebase/firestore"
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
 
@@ -20,18 +20,12 @@ function TotalProviders() {
         return
       }
       try {
-        const fetchQuery = query(collection(db,"organizations"),
+        const fetchQuery = query(collection(db,"providers"),
                             where("belongsTo","==",loggedInUser.userName),
                             where("status","==","active"))
-      const snapshot = await getDocs(fetchQuery);
+      const snapshot = await getCountFromServer(fetchQuery);
       
-      if(snapshot.empty){
-        setActiveProviders([])
-        setLoading(false)
-        return
-      }
-      setActiveProviders(snapshot.docs.map((snap)=>({id: snap.id,...snap.data()})))
-      console.log(activeProviders)
+      setActiveProviders(snapshot.data().count ?? 0)
       } catch (err) {
         setError(err.message)
         toast.error(err.message)
@@ -45,10 +39,10 @@ function TotalProviders() {
   },[loggedInUser,userLoading])
   return (
     <div className="bg-[#238B45] w-60 h-35 items-center rounded-[10px] text-white ml-4">
-            {loading && <p>Feching data...</p>}
+            {loading && <p className="flex items-center justify-center pt-10">Feching data...</p>}
             { error ? <p>{error.message}</p>:
             (<div className="flex flex-col justify-center items-center ">
-                <h2 className="mt-10 font-bold text-3xl ">{activeProviders.length}</h2>
+                <h2 className="mt-10 font-bold text-3xl ">{activeProviders}</h2>
                 <p>Active Provider(s)</p>
             </div>
             )}  

@@ -18,7 +18,8 @@ function ProviderSidebar() {
   ]
   return (
    
-    <section>
+    <section className="flex w-50 bg-[#c7e9c0] flex-col h-screen 
+     fixed  inset-y-0 left-0 overflow-y-auto">
       <ul>
         {
           links.map((link)=>

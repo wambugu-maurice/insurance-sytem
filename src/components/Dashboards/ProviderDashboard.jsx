@@ -1,7 +1,7 @@
 
 function ProviderDashboard() {
   return (
-    <div>ProviderDashboard</div>
+    <div className="h-full ml-50 ">ProviderDashboard</div>
   )
 }
 

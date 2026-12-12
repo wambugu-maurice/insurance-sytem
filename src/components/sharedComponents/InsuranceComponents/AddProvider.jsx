@@ -59,7 +59,7 @@ function AddProvider() {
         }
          setLoading(true);
         try {
-            const providerRef = doc(collection(db,"organizations"))
+            const providerRef = doc(collection(db,"providers"))
             await setDoc(providerRef, {
                     createdBy: loggedInUser?.id,
                     createdOn: serverTimestamp(),
